@@ -2,7 +2,17 @@
 $pageTitle = "Payment Receipt";
 require_once '../includes/header.php';
 
+// Handle both payment_id and bill_id
 $payment_id = intval($_GET['payment_id'] ?? 0);
+$bill_id    = intval($_GET['bill_id'] ?? 0);
+
+// If bill_id given, get the latest payment for that bill
+if (!$payment_id && $bill_id) {
+    $latest = mysqli_fetch_assoc(mysqli_query($conn,
+        "SELECT id FROM payments WHERE bill_id=$bill_id ORDER BY created_at DESC LIMIT 1"
+    ));
+    if ($latest) $payment_id = $latest['id'];
+}
 
 $payment = mysqli_fetch_assoc(mysqli_query($conn, "
     SELECT p.*,
@@ -18,11 +28,16 @@ $payment = mysqli_fetch_assoc(mysqli_query($conn, "
     WHERE p.id = $payment_id
 "));
 
-if (!$payment) { echo "Receipt not found."; exit(); }
+if (!$payment) { 
+    echo '<div class="alert alert-warning">Receipt not found — please record a payment first.</div>';
+    echo '<a href="/rental_system/bills/index.php" class="btn btn-secondary">Back to Bills</a>';
+    require_once '../includes/footer.php';
+    exit(); 
+}
 
-$months   = ['','January','February','March','April','May','June',
-             'July','August','September','October','November','December'];
-$balance  = $payment['total_amount'] - $payment['paid_amount'];
+$months     = ['','January','February','March','April','May','June',
+               'July','August','September','October','November','December'];
+$balance    = $payment['total_amount'] - $payment['paid_amount'];
 $receipt_no = 'RCP-' . str_pad($payment['id'], 5, '0', STR_PAD_LEFT);
 ?>
 
@@ -139,12 +154,12 @@ $receipt_no = 'RCP-' . str_pad($payment['id'], 5, '0', STR_PAD_LEFT);
         <!-- Footer -->
         <div class="row mt-3">
             <div class="col-6 text-center">
-                <div style="border-top: 1px solid #333; padding-top:5px; margin-top:30px; font-size:12px;">
+                <div style="border-top:1px solid #333; padding-top:5px; margin-top:30px; font-size:12px;">
                     Received By
                 </div>
             </div>
             <div class="col-6 text-center">
-                <div style="border-top: 1px solid #333; padding-top:5px; margin-top:30px; font-size:12px;">
+                <div style="border-top:1px solid #333; padding-top:5px; margin-top:30px; font-size:12px;">
                     Tenant Signature
                 </div>
             </div>
