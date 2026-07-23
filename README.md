@@ -46,49 +46,50 @@ A web-based shop rental management system built with **PHP** and **MySQL**, desi
 
 ## 📁 Project Structure
 
+```
 rental_system/
 │
 ├── config/
-│ └── db.php # Database connection + session + auth guard
+│   └── db.php                  # Database connection + session + auth guard
 │
 ├── auth/
-│ ├── login.php # Login page
-│ └── logout.php # Session destroy + redirect
+│   ├── login.php               # Login page
+│   └── logout.php              # Session destroy + redirect
 │
 ├── shops/
-│ ├── index.php # List all shops
-│ ├── add.php # Add new shop
-│ ├── edit.php # Edit shop details
-│ └── delete.php # Delete shop
+│   ├── index.php               # List all shops
+│   ├── add.php                 # Add new shop
+│   ├── edit.php                # Edit shop details
+│   └── delete.php              # Delete shop
 │
 ├── tenants/
-│ ├── index.php # List all tenants
-│ ├── add.php # Add new tenant
-│ ├── edit.php # Edit tenant details
-│ └── delete.php # Delete tenant
+│   ├── index.php               # List all tenants
+│   ├── add.php                 # Add new tenant
+│   ├── edit.php                # Edit tenant details
+│   └── delete.php              # Delete tenant
 │
 ├── bills/
-│ ├── index.php # List all bills
-│ ├── generate.php # Generate monthly bill
-│ └── view.php # View bill details + payment history
+│   ├── index.php               # List all bills
+│   ├── generate.php            # Generate monthly bill
+│   └── view.php                # View bill details + payment history
 │
 ├── payments/
-│ ├── record.php # Record a payment
-│ └── receipt.php # View/print payment receipt
+│   ├── record.php              # Record a payment
+│   └── receipt.php             # View/print payment receipt
 │
 ├── ledger/
-│ └── index.php # Full tenant ledger (debit/credit history)
+│   └── index.php               # Full tenant ledger (debit/credit history)
 │
 ├── reports/
-│ └── index.php # Monthly collection + outstanding dues reports
+│   └── index.php               # Monthly collection + outstanding dues reports
 │
 ├── includes/
-│ ├── header.php # Sidebar + navbar layout
-│ └── footer.php # Closing HTML + Bootstrap JS
+│   ├── header.php              # Sidebar + navbar layout
+│   └── footer.php              # Closing HTML + Bootstrap JS
 │
-├── index.php # Root redirect to login
-└── dashboard.php # Main dashboard with live stats
-
+├── index.php                   # Root redirect to login
+└── dashboard.php               # Main dashboard with live stats
+```
 
 ---
 
@@ -114,8 +115,9 @@ Or download the ZIP and extract it.
 
 Copy the project folder into:
 
+```
 C:\xampp\htdocs\rental_system
-
+```
 
 Make sure the folder is named exactly **`rental_system`**.
 
@@ -203,8 +205,9 @@ CREATE TABLE payments (
 
 Open your browser and go to:
 
+```
 http://localhost/rental_system
-
+```
 
 ---
 
@@ -266,12 +269,13 @@ Go to **Reports**
 
 ## 🗄️ Database Schema
 
-users → System login accounts
-shops → Shop details and rent amounts
-tenants → Tenant info linked to shops
-bills → Monthly bills with dues calculation
-payments → Payment records linked to bills
-
+```
+users          → System login accounts
+shops          → Shop details and rent amounts
+tenants        → Tenant info linked to shops
+bills          → Monthly bills with dues calculation
+payments       → Payment records linked to bills
+```
 
 **Relationships:**
 - Each **tenant** belongs to one **shop**
