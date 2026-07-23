@@ -46,50 +46,49 @@ A web-based shop rental management system built with **PHP** and **MySQL**, desi
 
 ## 📁 Project Structure
 
-```
 rental_system/
 │
 ├── config/
-│   └── db.php                  # Database connection + session + auth guard
+│ └── db.php # Database connection + session + auth guard
 │
 ├── auth/
-│   ├── login.php               # Login page
-│   └── logout.php              # Session destroy + redirect
+│ ├── login.php # Login page
+│ └── logout.php # Session destroy + redirect
 │
 ├── shops/
-│   ├── index.php               # List all shops
-│   ├── add.php                 # Add new shop
-│   ├── edit.php                # Edit shop details
-│   └── delete.php              # Delete shop
+│ ├── index.php # List all shops
+│ ├── add.php # Add new shop
+│ ├── edit.php # Edit shop details
+│ └── delete.php # Delete shop
 │
 ├── tenants/
-│   ├── index.php               # List all tenants
-│   ├── add.php                 # Add new tenant
-│   ├── edit.php                # Edit tenant details
-│   └── delete.php              # Delete tenant
+│ ├── index.php # List all tenants
+│ ├── add.php # Add new tenant
+│ ├── edit.php # Edit tenant details
+│ └── delete.php # Delete tenant
 │
 ├── bills/
-│   ├── index.php               # List all bills
-│   ├── generate.php            # Generate monthly bill
-│   └── view.php                # View bill details + payment history
+│ ├── index.php # List all bills
+│ ├── generate.php # Generate monthly bill
+│ └── view.php # View bill details + payment history
 │
 ├── payments/
-│   ├── record.php              # Record a payment
-│   └── receipt.php             # View/print payment receipt
+│ ├── record.php # Record a payment
+│ └── receipt.php # View/print payment receipt
 │
 ├── ledger/
-│   └── index.php               # Full tenant ledger (debit/credit history)
+│ └── index.php # Full tenant ledger (debit/credit history)
 │
 ├── reports/
-│   └── index.php               # Monthly collection + outstanding dues reports
+│ └── index.php # Monthly collection + outstanding dues reports
 │
 ├── includes/
-│   ├── header.php              # Sidebar + navbar layout
-│   └── footer.php              # Closing HTML + Bootstrap JS
+│ ├── header.php # Sidebar + navbar layout
+│ └── footer.php # Closing HTML + Bootstrap JS
 │
-├── index.php                   # Root redirect to login
-└── dashboard.php               # Main dashboard with live stats
-```
+├── index.php # Root redirect to login
+└── dashboard.php # Main dashboard with live stats
+
 
 ---
 
@@ -115,9 +114,8 @@ Or download the ZIP and extract it.
 
 Copy the project folder into:
 
-```
 C:\xampp\htdocs\rental_system
-```
+
 
 Make sure the folder is named exactly **`rental_system`**.
 
@@ -197,19 +195,16 @@ CREATE TABLE payments (
     FOREIGN KEY (bill_id) REFERENCES bills(id) ON DELETE CASCADE,
     FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE
 );
-
--- Default admin user
-INSERT INTO users (username, password) VALUES 
-('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
 ```
+
+> ℹ️ A default admin account is seeded automatically when you run the app for the first time — see [Default Login](#default-login) below.
 
 ### 5. Run the Application
 
 Open your browser and go to:
 
-```
 http://localhost/rental_system
-```
+
 
 ---
 
@@ -220,7 +215,7 @@ http://localhost/rental_system
 | Username | `admin`    |
 | Password | `password` |
 
-> ⚠️ Change your password after first login for security.
+> ⚠️ Change your password immediately after first login. This is a demo credential for local/academic use only — never deploy this project publicly without changing it.
 
 ---
 
@@ -271,13 +266,12 @@ Go to **Reports**
 
 ## 🗄️ Database Schema
 
-```
-users          → System login accounts
-shops          → Shop details and rent amounts
-tenants        → Tenant info linked to shops
-bills          → Monthly bills with dues calculation
-payments       → Payment records linked to bills
-```
+users → System login accounts
+shops → Shop details and rent amounts
+tenants → Tenant info linked to shops
+bills → Monthly bills with dues calculation
+payments → Payment records linked to bills
+
 
 **Relationships:**
 - Each **tenant** belongs to one **shop**
@@ -293,6 +287,7 @@ BS Computer Science — Semester 6
 Department of Computer Science, UET Mardan
 
 - GitHub: [@Rifaqajmal](https://github.com/Rifaqajmal)
+- LinkedIn: [linkedin.com/in/rifaq-ajmal-4b5a513b3](https://www.linkedin.com/in/rifaq-ajmal-4b5a513b3)
 
 ---
 
